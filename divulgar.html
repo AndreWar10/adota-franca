@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divulgar um animal · Adota Franca</title>
+  <meta name="description" content="Protetores e ONGs de Franca/SP: divulguem gratuitamente os animais resgatados.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="divulgar">
+  <header class="header" id="header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <span class="eyebrow">💛 Para protetores e ONGs</span>
+      <h1>Divulgue um animal <span class="hl">em 2 minutos</span></h1>
+      <p class="lead">Preencha os dados do animal resgatado. O anúncio aparece na hora na lista de adoção, e você recebe os interessados direto no seu WhatsApp.</p>
+    </section>
+
+    <div class="split" style="align-items:start;padding-bottom:90px">
+      <div class="card" id="form-wrap">
+        <form class="form" id="pet-form" novalidate>
+          <h3>Sobre o animal</h3>
+          <div class="form-row">
+            <div class="field"><label for="d-nome">Nome do animal</label><input id="d-nome" name="nome" required maxlength="20"><span class="error">Dê um nome ao animal.</span></div>
+            <div class="field"><label for="d-especie">Espécie</label>
+              <select id="d-especie" name="especie" required><option value="cao">Cachorro</option><option value="gato">Gato</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="d-sexo">Sexo</label>
+              <select id="d-sexo" name="sexo"><option value="macho">Macho</option><option value="femea">Fêmea</option></select></div>
+            <div class="field"><label for="d-porte">Porte</label>
+              <select id="d-porte" name="porte"><option value="pequeno">Pequeno</option><option value="medio" selected>Médio</option><option value="grande">Grande</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="d-idade">Idade aproximada</label><input id="d-idade" name="idade" required placeholder="Ex.: 2 anos" maxlength="15"><span class="error">Informe a idade aproximada.</span></div>
+            <div class="field"><label for="d-faixa">Faixa etária</label>
+              <select id="d-faixa" name="faixa"><option value="filhote">Filhote (até 1 ano)</option><option value="adulto" selected>Adulto</option><option value="idoso">Idoso (8+ anos)</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="d-regiao">Região de Franca</label>
+              <select id="d-regiao" name="regiao"><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option></select></div>
+            <div class="field"><label for="d-energia">Nível de energia</label>
+              <select id="d-energia" name="energia"><option>Baixa</option><option selected>Média</option><option>Alta</option></select></div>
+          </div>
+          <div class="field"><label for="d-desc">História e personalidade</label>
+            <textarea id="d-desc" name="descricao" required maxlength="300" placeholder="Como foi o resgate? Como ele(a) se comporta?"></textarea>
+            <span class="hint">Até 300 caracteres. Uma boa história aumenta muito as chances de adoção!</span>
+            <span class="error">Conte um pouco sobre o animal.</span></div>
+
+          <fieldset class="filter-group"><legend>Saúde</legend>
+            <label class="check-line"><input type="checkbox" name="vacinado" value="1"><span>Vacinado(a)</span></label>
+            <label class="check-line"><input type="checkbox" name="castrado" value="1"><span>Castrado(a)</span></label>
+            <label class="check-line"><input type="checkbox" name="vermifugado" value="1"><span>Vermifugado(a)</span></label>
+          </fieldset>
+          <fieldset class="filter-group"><legend>Convive bem com</legend>
+            <label class="check-line"><input type="checkbox" name="criancas" value="1"><span>Crianças</span></label>
+            <label class="check-line"><input type="checkbox" name="caes" value="1"><span>Cães</span></label>
+            <label class="check-line"><input type="checkbox" name="gatos" value="1"><span>Gatos</span></label>
+          </fieldset>
+          <fieldset class="filter-group"><legend>Cor da ilustração do anúncio</legend><div class="seg">
+            <input type="radio" name="cor" id="c0" value="0" checked><label for="c0">🟠 Caramelo</label>
+            <input type="radio" name="cor" id="c1" value="1"><label for="c1">⚫ Preto</label>
+            <input type="radio" name="cor" id="c2" value="2"><label for="c2">🟡 Creme</label>
+            <input type="radio" name="cor" id="c3" value="3"><label for="c3">🔘 Cinza</label>
+            <input type="radio" name="cor" id="c4" value="4"><label for="c4">⚪ Branco</label>
+          </div></fieldset>
+
+          <h3 style="margin-top:8px">Seus dados</h3>
+          <div class="form-row">
+            <div class="field"><label for="d-prot">Seu nome ou da ONG</label><input id="d-prot" name="protetor" required maxlength="40" autocomplete="name"><span class="error">Informe o responsável.</span></div>
+            <div class="field"><label for="d-tel">WhatsApp</label><input id="d-tel" name="tel" required data-phone inputmode="tel" placeholder="(16) 90000-0000" autocomplete="tel"><span class="error">Informe um telefone válido.</span></div>
+          </div>
+          <label class="check-line"><input type="checkbox" name="termo" required><span>Declaro que o animal está sob meus cuidados e que a adoção será gratuita.</span></label>
+          <button class="btn btn--primary" type="submit">Publicar anúncio</button>
+        </form>
+      </div>
+
+      <aside class="sticky-aside">
+        <span class="eyebrow">Pré-visualização</span>
+        <h3>É assim que seu anúncio vai aparecer</h3>
+        <div id="preview" style="max-width:320px;margin-top:18px"></div>
+        <ul class="problem-list" style="margin-top:28px">
+          <li><span class="icon-dot" style="background:var(--yellow-soft)">💡</span><div><b>Dica</b><span>Seja sincero(a) sobre o temperamento: isso evita devoluções.</span></div></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
